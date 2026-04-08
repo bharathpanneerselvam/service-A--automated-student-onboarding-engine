@@ -1,6 +1,6 @@
 from app.generator import generate_csv
 from app.watcher import watch_folder
-from app.watcher import process   # import this
+from app.watcher import process  
 
 if __name__ == "__main__":
     path = "data/input/students.csv"

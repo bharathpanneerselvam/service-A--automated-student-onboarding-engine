@@ -20,7 +20,8 @@ def process(path):
     valid_data = validate_file(path)
 
     if valid_data:
-        send_data(valid_data)
+        for batch in validate_file(path):
+            send_data(batch)
         move(path, "data/processed")
     else:
         move(path, "data/rejected")

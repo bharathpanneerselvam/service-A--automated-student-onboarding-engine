@@ -1,19 +1,22 @@
 import csv
 from app.model import Student
 
-def validate_file(path):
-    valid = []
-    rejected = []
-
+def validate_file(path, chunk_size=10):
     with open(path) as f:
         reader = csv.DictReader(f)
 
+        batch = []
         for row in reader:
             try:
                 student = Student(**row)
-                valid.append(student.dict())
-            except Exception as e:
-                rejected.append(row)
+                batch.append(student.dict())
 
-    print(f"Valid: {len(valid)}, Rejected: {len(rejected)}")
-    return valid
+                if len(batch) == chunk_size:
+                    yield batch
+                    batch = []
+
+            except:
+                continue
+
+        if batch:
+            yield batch
